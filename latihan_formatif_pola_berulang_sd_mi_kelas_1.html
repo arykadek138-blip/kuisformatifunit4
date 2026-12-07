@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Formatif: Pola Berulang (E-Modul Aljabar Kelas I SD/MI)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 50%, #ffedd5 100%);
+      color: #292524;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-ceria {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+
+    .btn-tactile:active {
+      transform: translateY(3px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header Latihan Formatif -->
+  <header class="w-full bg-amber-600 text-white shadow-md border-b-4 border-amber-800 rounded-b-3xl">
+    <div class="max-w-4xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl sm:text-3xl shadow-inner shrink-0">
+          ⭐
+        </div>
+        <div>
+          <span class="inline-block bg-amber-900/50 text-amber-50 text-xs font-semibold px-3 py-0.5 rounded-full mb-1">
+            E-Modul Aljabar • Kelas I SD/MI (G. Latihan Formatif)
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Latihan Formatif Pola Berulang
+          </h1>
+        </div>
+      </div>
+
+      <div id="live-score-pill" class="bg-white text-amber-900 font-ceria font-bold px-4 py-2 rounded-2xl shadow border-b-4 border-amber-200 text-sm sm:text-base shrink-0">
+        Terjawab: 0 / 5
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Soal -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-1 space-y-5">
+    <div class="bg-white/95 rounded-3xl p-5 shadow-md border-2 border-amber-200">
+      <h2 class="font-ceria text-lg sm:text-xl font-bold text-stone-800">
+        Pilihlah jawaban yang paling tepat!
+      </h2>
+      <p class="text-xs sm:text-sm text-stone-600 mt-1">
+        Kerjakan 5 soal di bawah ini dengan teliti, lalu klik <strong>"Periksa Semua Jawaban"</strong> untuk melihat nilai dan penjelasanmu.
+      </p>
+    </div>
+
+    <form id="quiz-form" class="space-y-4">
+      <!-- Soal 1 -->
+      <article class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200 space-y-3">
+        <div class="font-bold text-stone-800 text-base sm:text-lg leading-relaxed">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-ceria mr-2">1</span>
+          Pola warna: merah, biru, merah, biru, merah, .... Warna berikutnya adalah ....
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-9">
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q1" value="A" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>A.</strong> merah</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q1" value="B" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>B.</strong> kuning</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q1" value="C" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>C.</strong> biru</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q1" value="D" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>D.</strong> hijau</span>
+          </label>
+        </div>
+        <div id="exp-q1" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-medium"></div>
+      </article>
+
+      <!-- Soal 2 -->
+      <article class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200 space-y-3">
+        <div class="font-bold text-stone-800 text-base sm:text-lg leading-relaxed">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-ceria mr-2">2</span>
+          Bagian yang berulang pada pola <span class="tracking-widest font-bold mx-1">● ▲ ● ▲ ● ▲</span> adalah ....
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-9">
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q2" value="A" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>A.</strong> ● ▲</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q2" value="B" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>B.</strong> ▲ ▲</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q2" value="C" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>C.</strong> ● ● ▲</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q2" value="D" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>D.</strong> ● ▲ ▲</span>
+          </label>
+        </div>
+        <div id="exp-q2" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-medium"></div>
+      </article>
+
+      <!-- Soal 3 -->
+      <article class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200 space-y-3">
+        <div class="font-bold text-stone-800 text-base sm:text-lg leading-relaxed">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-ceria mr-2">3</span>
+          Pola bunyi: tepuk, ketuk, tepuk, ketuk, .... Bunyi ke-5 adalah ....
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-9">
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q3" value="A" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>A.</strong> tepuk</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q3" value="B" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>B.</strong> ketuk</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q3" value="C" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>C.</strong> diam</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q3" value="D" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>D.</strong> tepuk ketuk</span>
+          </label>
+        </div>
+        <div id="exp-q3" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-medium"></div>
+      </article>
+
+      <!-- Soal 4 -->
+      <article class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200 space-y-3">
+        <div class="font-bold text-stone-800 text-base sm:text-lg leading-relaxed">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-ceria mr-2">4</span>
+          Pola: <span class="tracking-wider font-bold mx-1">△ □ ○ △ □ ○ △</span> .... Bentuk berikutnya adalah ....
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-9">
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="A" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>A.</strong> ○</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="B" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>B.</strong> □</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="C" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>C.</strong> △</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q4" value="D" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>D.</strong> ◇</span>
+          </label>
+        </div>
+        <div id="exp-q4" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-medium"></div>
+      </article>
+
+      <!-- Soal 5 -->
+      <article class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-200 space-y-3">
+        <div class="font-bold text-stone-800 text-base sm:text-lg leading-relaxed">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-ceria mr-2">5</span>
+          Bagian yang hilang pada pola <span class="tracking-wider font-bold mx-1">★ ♥ ★ ♥ ★ ? ★ ♥</span> adalah ....
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pl-0 sm:pl-9">
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q5" value="A" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>A.</strong> ★</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q5" value="B" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>B.</strong> ●</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q5" value="C" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>C.</strong> ♥</span>
+          </label>
+          <label class="flex items-center gap-3 p-3 rounded-2xl border-2 border-stone-200 hover:bg-amber-50 cursor-pointer transition">
+            <input type="radio" name="q5" value="D" class="w-4 h-4 accent-amber-600" />
+            <span class="font-medium"><strong>D.</strong> ▲</span>
+          </label>
+        </div>
+        <div id="exp-q5" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-medium"></div>
+      </article>
+
+      <!-- Tombol Periksa & Ulangi -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button
+          type="button"
+          onclick="gradeQuiz()"
+          class="btn-tactile bg-emerald-600 hover:bg-emerald-700 text-white font-ceria font-bold px-6 py-3.5 rounded-2xl shadow-md border-b-4 border-emerald-800 text-base sm:text-lg flex items-center gap-2"
+        >
+          <span>✅</span>
+          <span>Periksa Semua Jawaban</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="resetQuiz()"
+          class="btn-tactile bg-white hover:bg-amber-50 text-amber-900 font-ceria font-bold px-5 py-3.5 rounded-2xl shadow border-b-4 border-amber-300 text-base flex items-center gap-2"
+        >
+          <span>🔄</span>
+          <span>Ulangi Latihan</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Kotak Hasil Akhir -->
+    <section id="result-summary" class="hidden bg-white rounded-3xl p-6 shadow-lg border-4 border-amber-400 space-y-2">
+      <h3 id="result-title" class="font-ceria text-2xl font-bold text-stone-800"></h3>
+      <p id="result-desc" class="text-sm sm:text-base text-stone-700 leading-relaxed"></p>
+    </section>
+  </main>
+
+  <footer class="max-w-4xl w-full mx-auto px-4 pb-6 pt-2">
+    <div class="bg-amber-100/80 border border-amber-300 rounded-2xl px-4 py-3 text-center text-xs sm:text-sm text-amber-950">
+      📚 <strong>E-Modul Aljabar Kelas I SD/MI</strong> • G. Latihan Formatif Pola Berulang
+    </div>
+  </footer>
+
+  <script>
+    const QUIZ_KEY = {
+      q1: {
+        answer: 'C',
+        text: 'Pola berulang adalah "merah, biru". Setelah merah adalah biru (C).'
+      },
+      q2: {
+        answer: 'A',
+        text: 'Unit yang terus berulang pada ● ▲ ● ▲ ● ▲ adalah ● ▲ (A).'
+      },
+      q3: {
+        answer: 'A',
+        text: 'Urutannya: (1) tepuk, (2) ketuk, (3) tepuk, (4) ketuk, (5) tepuk (A).'
+      },
+      q4: {
+        answer: 'B',
+        text: 'Unit berulang adalah △ □ ○. Setelah △ pada urutan ke-7 adalah □ (B).'
+      },
+      q5: {
+        answer: 'C',
+        text: 'Pola berulang adalah ★ ♥. Pada posisi ? setelah ★ adalah ♥ (C).'
+      }
+    };
+
+    function updateAnsweredCounter() {
+      let answered = 0;
+      Object.keys(QUIZ_KEY).forEach((qName) => {
+        if (document.querySelector(`input[name="${qName}"]:checked`)) {
+          answered += 1;
+        }
+      });
+      document.getElementById('live-score-pill').textContent = `Terjawab: ${answered} / 5`;
+    }
+
+    document.getElementById('quiz-form').addEventListener('change', updateAnsweredCounter);
+
+    function gradeQuiz() {
+      let correctCount = 0;
+      let unansweredCount = 0;
+
+      Object.entries(QUIZ_KEY).forEach(([qName, info]) => {
+        const selected = document.querySelector(`input[name="${qName}"]:checked`);
+        const expEl = document.getElementById(`exp-${qName}`);
+        expEl.classList.remove('hidden');
+
+        if (!selected) {
+          unansweredCount += 1;
+          expEl.className = 'rounded-2xl p-3 text-xs sm:text-sm font-medium bg-amber-50 border border-amber-300 text-amber-950';
+          expEl.textContent = `Belum dijawab. ${info.text}`;
+          return;
+        }
+
+        if (selected.value === info.answer) {
+          correctCount += 1;
+          expEl.className = 'rounded-2xl p-3 text-xs sm:text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-950';
+          expEl.textContent = `Benar! ${info.text}`;
+        } else {
+          expEl.className = 'rounded-2xl p-3 text-xs sm:text-sm font-medium bg-rose-50 border border-rose-300 text-rose-950';
+          expEl.textContent = `Kurang tepat. ${info.text}`;
+        }
+      });
+
+      const score = Math.round((correctCount / 5) * 100);
+      const summaryEl = document.getElementById('result-summary');
+      const titleEl = document.getElementById('result-title');
+      const descEl = document.getElementById('result-desc');
+
+      summaryEl.classList.remove('hidden');
+      titleEl.textContent = `Nilai Kamu: ${score} (${correctCount} dari 5 soal benar)`;
+
+      if (unansweredCount > 0) {
+        descEl.textContent = `Masih ada ${unansweredCount} soal yang belum terjawab. Kamu bisa melengkapi lalu klik "Periksa Semua Jawaban" lagi ya!`;
+      } else if (correctCount === 5) {
+        descEl.textContent = 'Keren sekali! Kamu sudah sangat paham mengenali dan melanjutkan pola berulang.';
+      } else if (correctCount >= 3) {
+        descEl.textContent = 'Bagus sekali! Perhatikan bagian yang berulang pada setiap soal agar makin mantap.';
+      } else {
+        descEl.textContent = 'Tetap semangat! Coba ulangi lagi dan temukan bagian kecil yang terus berulang pada polanya.';
+      }
+
+      summaryEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-form').reset();
+      Object.keys(QUIZ_KEY).forEach((qName) => {
+        const expEl = document.getElementById(`exp-${qName}`);
+        expEl.classList.add('hidden');
+        expEl.textContent = '';
+      });
+      document.getElementById('result-summary').classList.add('hidden');
+      updateAnsweredCounter();
+    }
+  </script>
+</body>
+</html>
